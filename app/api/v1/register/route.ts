@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/prisma/db";
+import { requireOrg, inOrg } from "@/lib/auth-utils";
 import { randomBytes } from "crypto";
 import { createHash } from "crypto";
 import { Ratelimit } from "@upstash/ratelimit";
@@ -36,7 +37,8 @@ export async function POST(req: NextRequest) {
     }
 
     try{
-        const server = await db.server.findUnique({ where: { id: parsed.id } });
+        const { organizationId } = await requireOrg();
+        const server = await db.server.findFirst({ where: inOrg(organizationId, { id: parsed.id }) });
         if(!server){
             return NextResponse.json({ error: "Unable to find server with that id"}, {status: 404})
         }
@@ -53,6 +55,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({secret: secretKey, server_name: server.name, server_id: server.id })
     } catch(err){
         console.log(err)
+        const { errorResponse, isAppError } = await import("@serverpulse/shared");
+        if (isAppError(err)) return errorResponse(err) as any;
         return NextResponse.json({ error: "Internal error occurred while processing db records" }, {status:500})
     }
 }

@@ -26,11 +26,10 @@ export async function streamGzipToString(stream: any): Promise<string> {
 export async function decompressGzip(compressedData: Uint8Array): Promise<string> {
   const decompressionStream = new DecompressionStream("gzip");
 
-  const bytes = new Uint8Array(compressedData); // fresh copy backed by a plain ArrayBuffer
+  const bytes = new Uint8Array(compressedData);
   const blob = new Blob([bytes.buffer]);
   const stream = blob.stream().pipeThrough(decompressionStream);
 
   const response = new Response(stream);
   return await response.text();
 }
-

@@ -2,7 +2,7 @@ import {NextRequest, NextResponse} from "next/server";
 import {Ratelimit} from "@upstash/ratelimit";
 import {Redis} from "@upstash/redis";
 import {gzip} from "node:zlib";
-import {decompressGzip, streamToString} from "@/lib/utils.ts";
+import {decompressGzip, streamToString} from "@serverpulse/shared";
 import {db} from "@/prisma/db.ts";
 import {createHash} from "crypto";
 

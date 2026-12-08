@@ -1,5 +1,5 @@
 import {NextRequest, NextResponse} from "next/server";
-import {streamGzipToString, streamToString} from "@/lib/utils.ts";
+import {streamGzipToString, streamToString} from "@serverpulse/shared";
 import {Ratelimit} from "@upstash/ratelimit";
 import {Redis} from "@upstash/redis";
 import {db} from "@/prisma/db.ts";

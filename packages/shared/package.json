@@ -1,0 +1,188 @@
+{
+  "name": "@serverpulse/shared",
+  "version": "0.1.0",
+  "description": "Shared abstract libs and hooks for serverpulse",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "import": "./dist/errors.js"
+    },
+    "./onboarding": {
+      "types": "./dist/onboarding-core.d.ts",
+      "import": "./dist/onboarding-core.js"
+    },
+    "./onboarding-react": {
+      "types": "./dist/onboarding-react.d.ts",
+      "import": "./dist/onboarding-react.js"
+    },
+    "./use-async": {
+      "types": "./dist/use-async.d.ts",
+      "import": "./dist/use-async.js"
+    },
+    "./use-mobile": {
+      "types": "./dist/use-mobile.d.ts",
+      "import": "./dist/use-mobile.js"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.js"
+    },
+    "./auth-client": {
+      "types": "./dist/auth-client.d.ts",
+      "import": "./dist/auth-client.js"
+    },
+    "./use-auth": {
+      "types": "./dist/use-auth.d.ts",
+      "import": "./dist/use-auth.js"
+    },
+    "./api": {
+      "types": "./dist/api.d.ts",
+      "import": "./dist/api.js"
+    },
+    "./idempotency": {
+      "types": "./dist/idempotency.d.ts",
+      "import": "./dist/idempotency.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard.d.ts",
+      "import": "./dist/dashboard.js"
+    },
+    "./helpers": {
+      "types": "./dist/helpers.d.ts",
+      "import": "./dist/helpers.js"
+    },
+    "./use-toggle": {
+      "types": "./dist/use-toggle.d.ts",
+      "import": "./dist/use-toggle.js"
+    },
+    "./use-debounce": {
+      "types": "./dist/use-debounce.d.ts",
+      "import": "./dist/use-debounce.js"
+    },
+    "./use-previous": {
+      "types": "./dist/use-previous.d.ts",
+      "import": "./dist/use-previous.js"
+    },
+    "./use-local-storage": {
+      "types": "./dist/use-local-storage.d.ts",
+      "import": "./dist/use-local-storage.js"
+    },
+    "./use-fetch": {
+      "types": "./dist/use-fetch.d.ts",
+      "import": "./dist/use-fetch.js"
+    },
+    "./use-polling": {
+      "types": "./dist/use-polling.d.ts",
+      "import": "./dist/use-polling.js"
+    },
+    "./poll": {
+      "types": "./dist/poll.d.ts",
+      "import": "./dist/poll.js"
+    },
+    "./error-message": {
+      "types": "./dist/error-message.d.ts",
+      "import": "./dist/error-message.js"
+    },
+    "./fetcher": {
+      "types": "./dist/fetcher.d.ts",
+      "import": "./dist/fetcher.js"
+    },
+    "./error-boundary": {
+      "types": "./dist/error-boundary.d.ts",
+      "import": "./dist/error-boundary.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js"
+    },
+    "./prisma-onboarding": {
+      "types": "./dist/prisma-onboarding.d.ts",
+      "import": "./dist/prisma-onboarding.js"
+    },
+    "./permissions": {
+      "types": "./dist/permissions.d.ts",
+      "import": "./dist/permissions.js"
+    },
+    "./auth-guards": {
+      "types": "./dist/auth-guards.d.ts",
+      "import": "./dist/auth-guards.js"
+    },
+    "./logger": {
+      "types": "./dist/logger.d.ts",
+      "import": "./dist/logger.js"
+    },
+    "./logger-otel": {
+      "types": "./dist/logger-otel.d.ts",
+      "import": "./dist/logger-otel.js"
+    },
+    "./logger-request": {
+      "types": "./dist/logger-request.d.ts",
+      "import": "./dist/logger-request.js"
+    },
+    "./use-mutation": {
+      "types": "./dist/use-mutation.d.ts",
+      "import": "./dist/use-mutation.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "@better-auth/passkey": "^1.6.0",
+    "@prisma/client": "^7.0.0",
+    "better-auth": "^1.7.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "better-auth": {
+      "optional": true
+    },
+    "@better-auth/passkey": {
+      "optional": true
+    },
+    "@prisma/client": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/react-hooks": "^8.0.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.1",
+    "jsdom": "^31.0.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5",
+    "vitest": "^5.1.1"
+  }
+}
